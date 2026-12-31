@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>视频诊断</title>
+<style>
+  body { margin: 0; background: #0b5; color: #fff; font: 20px sans-serif; }
+  .row { display: flex; gap: 20px; padding: 12px 20px; align-items: center; }
+  video, canvas { width: 440px; height: 248px; background: #000; }
+</style>
+</head>
+<body>
+<div class="row"><video id="mp4" src="test.mp4" autoplay muted loop playsinline></video><canvas width="440" height="248"></canvas><div id="mp4-info"></div></div>
+<div class="row"><video id="webm" src="test.webm" autoplay muted loop playsinline></video><canvas width="440" height="248"></canvas><div id="webm-info"></div></div>
+<div class="row" id="gpu"></div>
+<script>
+  // Left: the video itself. Middle: the same frame copied to a canvas. Right: numbers.
+  setInterval(() => {
+    for (const video of document.querySelectorAll("video")) {
+      const canvas = video.nextElementSibling;
+      const context = canvas.getContext("2d");
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const pixel = context.getImageData(220, 124, 1, 1).data.slice(0, 3).join(",");
+      const quality = video.getVideoPlaybackQuality();
+      document.querySelector(`#${video.id}-info`).innerHTML =
+        `${video.id}<br>${video.videoWidth}×${video.videoHeight}<br>${video.currentTime.toFixed(1)} s<br>` +
+        `frames ${quality.totalVideoFrames}<br>pixel ${pixel}<br>${video.error ? video.error.message : ""}`;
+    }
+  }, 200);
+  const gl = document.createElement("canvas").getContext("webgl");
+  const extension = gl && gl.getExtension("WEBGL_debug_renderer_info");
+  document.querySelector("#gpu").textContent =
+    (gl ? gl.getParameter(extension ? extension.UNMASKED_RENDERER_WEBGL : gl.RENDERER) : "no WebGL") +
+    " · " + navigator.userAgent.match(/Chrome\/\S+/)[0];
+</script>
+</body>
+</html>

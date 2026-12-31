@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PhoneCaster 测试页</title>
+<style>
+  body { margin: 0; background: #0b5; color: #fff; font: 28px sans-serif; text-align: center; }
+  video { width: 640px; height: 360px; background: #000; }
+</style>
+</head>
+<body>
+<h1>PhoneCaster 测试页</h1>
+<video src="test_av1.mp4" autoplay muted loop playsinline></video>
+<p id="info"></p>
+<script>
+  const video = document.querySelector("video");
+  const agent = /X11; Linux/.test(navigator.userAgent) ? "电脑版" : "手机版";
+  setInterval(() => {
+    document.querySelector("#info").textContent =
+      `${agent}页面 · ${innerWidth}×${innerHeight} · 视频 ${video.currentTime.toFixed(1)} 秒`;
+  }, 100);
+</script>
+</body>
+</html>

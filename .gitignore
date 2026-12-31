@@ -1,0 +1,20 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+captures/
+__pycache__/
+
+# Release artifacts and signing keys – never commit these
+dist/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Local tool state
+CLAUDE.md
+.claude/
